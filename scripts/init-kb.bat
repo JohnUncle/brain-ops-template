@@ -1,46 +1,78 @@
 @echo off
 chcp 65001 >nul 2>&1
-REM 一键创建知识库目录结构（Windows 版）
-REM 用法：双击运行，或在命令行执行 init-kb.bat [名称]
+REM One-click Brain-Ops vault setup (Windows CMD)
+REM Usage: init-kb.bat [name]
 
 set KB_NAME=%1
 if "%KB_NAME%"=="" set KB_NAME=my-knowledge-base
+set SCRIPT_DIR=%~dp0
+set TEMPLATE_DIR=%SCRIPT_DIR%..
 
-echo 🧠 正在创建知识库：%KB_NAME%
+echo 🧠 Creating Brain-Ops vault: %KB_NAME%
+echo.
 
+REM Step 1: Create directory structure
+echo 📁 Creating directories...
 mkdir "%KB_NAME%\daily" 2>nul
 mkdir "%KB_NAME%\10-raw" 2>nul
 mkdir "%KB_NAME%\20-wiki\concepts" 2>nul
 mkdir "%KB_NAME%\20-wiki\entities" 2>nul
 mkdir "%KB_NAME%\20-wiki\topics" 2>nul
-mkdir "%KB_NAME%\20-wiki\SOPs" 2>nul
-mkdir "%KB_NAME%\30-output\articles" 2>nul
-mkdir "%KB_NAME%\30-output\posts" 2>nul
+mkdir "%KB_NAME%\20-wiki\cases" 2>nul
+mkdir "%KB_NAME%\20-wiki\archive" 2>nul
 mkdir "%KB_NAME%\30-output\reports" 2>nul
+mkdir "%KB_NAME%\30-output\analysis" 2>nul
+mkdir "%KB_NAME%\30-output\sops" 2>nul
 mkdir "%KB_NAME%\40-directions" 2>nul
 mkdir "%KB_NAME%\50-projects" 2>nul
 mkdir "%KB_NAME%\90-archive" 2>nul
 mkdir "%KB_NAME%\templates" 2>nul
+mkdir "%KB_NAME%\00-个人档案" 2>nul
 
-echo ✅ 目录结构创建完成
+REM Step 2: Copy core files
+echo 📋 Copying core files...
+copy /Y "%TEMPLATE_DIR%\AGENTS.md"      "%KB_NAME%\" >nul
+copy /Y "%TEMPLATE_DIR%\CLAUDE.md"      "%KB_NAME%\" >nul
+copy /Y "%TEMPLATE_DIR%\INDEX.md"       "%KB_NAME%\" >nul
+copy /Y "%TEMPLATE_DIR%\SCHEMA.md"      "%KB_NAME%\" >nul
+copy /Y "%TEMPLATE_DIR%\.gitignore"     "%KB_NAME%\" >nul
+copy /Y "%TEMPLATE_DIR%\templates\*.md" "%KB_NAME%\templates\" >nul
+
+REM Step 3: Copy folder README files
+copy /Y "%TEMPLATE_DIR%\00-个人档案\README.md"  "%KB_NAME%\00-个人档案\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\10-raw\README.md"       "%KB_NAME%\10-raw\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\20-wiki\README.md"      "%KB_NAME%\20-wiki\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\30-output\README.md"    "%KB_NAME%\30-output\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\40-directions\README.md" "%KB_NAME%\40-directions\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\50-projects\README.md"  "%KB_NAME%\50-projects\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\90-archive\README.md"   "%KB_NAME%\90-archive\" >nul 2>&1
+copy /Y "%TEMPLATE_DIR%\daily\README.md"        "%KB_NAME%\daily\" >nul 2>&1
+
+REM Step 4: Create empty LOG.md
+type nul > "%KB_NAME%\LOG.md"
+
 echo.
-echo 📁 目录结构：
-echo   daily\          — 每日笔记
-echo   10-raw\         — 捕获箱（只增不改）
-echo   20-wiki\        — 结构化知识
-echo     ├── concepts\ — 概念（方法论）
-echo     ├── entities\ — 实体（人/组织）
-echo     └── topics\   — 主题（综合分析）
-echo   30-output\      — 内容产出
-echo   40-directions\  — 方向决策
-echo   50-projects\    — 实战项目
-echo   90-archive\     — 归档（永不删除）
-echo   templates\      — Obsidian 模板
+echo ✅ Vault created successfully!
 echo.
-echo 📋 下一步：
-echo   1. 将 CLAUDE.md、SCHEMA.md、INDEX.md 复制到 %KB_NAME%\
-echo   2. 将 templates\ 中的模板复制到 %KB_NAME%\templates\
-echo   3. 用 Obsidian 打开 %KB_NAME% 作为 vault
-echo   4. 在终端中运行：cd %KB_NAME% ^&^& claude
+echo 📁 Structure:
+echo   daily\           — Daily notes
+echo   10-raw\          — Raw captures (inbox)
+echo   20-wiki\         — Compiled knowledge
+echo     ├── concepts\  — Abstract concepts
+echo     ├── entities\  — People, books, companies
+echo     ├── topics\    — Concrete subjects
+echo     ├── cases\     — Case studies
+echo     └── archive\   — Deprecated wiki
+echo   30-output\       — Deliverables
+echo   40-directions\   — Strategic directions
+echo   50-projects\     — Active projects
+echo   90-archive\      — Archive (never delete)
+echo   templates\       — Obsidian templates
+echo.
+echo 📋 Next steps:
+echo   1. Edit CLAUDE.md — replace [bracketed] placeholders
+echo   2. Edit AGENTS.md — replace [bracketed] placeholders
+echo   3. Open '%KB_NAME%' as an Obsidian vault
+echo   4. cd %KB_NAME% ^&^& your AI agent
 echo.
 pause

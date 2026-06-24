@@ -1,26 +1,34 @@
-# 一键创建知识库目录结构（Windows PowerShell 版）
-# 用法：右键 → 使用 PowerShell 运行，或执行 .\init-kb.ps1 [-Name my-kb]
+# One-click Brain-Ops vault setup (Windows PowerShell)
+# Usage: .\init-kb.ps1 -Name my-kb
 
 param(
     [string]$Name = "my-knowledge-base"
 )
 
-Write-Host "🧠 正在创建知识库：$Name" -ForegroundColor Cyan
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$TemplateDir = Split-Path -Parent $ScriptDir
 
+Write-Host "🧠 Creating Brain-Ops vault: $Name" -ForegroundColor Cyan
+Write-Host ""
+
+# Step 1: Create directory structure
+Write-Host "📁 Creating directories..."
 $dirs = @(
     "daily",
     "10-raw",
     "20-wiki/concepts",
     "20-wiki/entities",
     "20-wiki/topics",
-    "20-wiki/SOPs",
-    "30-output/articles",
-    "30-output/posts",
+    "20-wiki/cases",
+    "20-wiki/archive",
     "30-output/reports",
+    "30-output/analysis",
+    "30-output/sops",
     "40-directions",
     "50-projects",
     "90-archive",
-    "templates"
+    "templates",
+    "00-个人档案"
 )
 
 foreach ($dir in $dirs) {
@@ -30,23 +38,48 @@ foreach ($dir in $dirs) {
     }
 }
 
-Write-Host "✅ 目录结构创建完成" -ForegroundColor Green
+# Step 2: Copy core files
+Write-Host "📋 Copying core files..."
+Copy-Item "$TemplateDir\AGENTS.md"      "$Name\" -Force
+Copy-Item "$TemplateDir\CLAUDE.md"      "$Name\" -Force
+Copy-Item "$TemplateDir\INDEX.md"       "$Name\" -Force
+Copy-Item "$TemplateDir\SCHEMA.md"      "$Name\" -Force
+Copy-Item "$TemplateDir\.gitignore"     "$Name\" -Force
+Copy-Item "$TemplateDir\templates\*.md" "$Name\templates\" -Force
+
+# Step 3: Copy folder README files
+@("00-个人档案", "10-raw", "20-wiki", "30-output", "40-directions", "50-projects", "90-archive", "daily") | ForEach-Object {
+    $src = "$TemplateDir\$_\README.md"
+    if (Test-Path $src) {
+        Copy-Item $src "$Name\$_\README.md" -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# Step 4: Create empty LOG.md
+New-Item -ItemType File -Path "$Name\LOG.md" -Force | Out-Null
+
 Write-Host ""
-Write-Host "📁 目录结构："
-Write-Host "  daily\          — 每日笔记"
-Write-Host "  10-raw\         — 捕获箱（只增不改）"
-Write-Host "  20-wiki\        — 结构化知识"
-Write-Host "    ├── concepts\ — 概念（方法论）"
-Write-Host "    ├── entities\ — 实体（人/组织）"
-Write-Host "    └── topics\   — 主题（综合分析）"
-Write-Host "  30-output\      — 内容产出"
-Write-Host "  40-directions\  — 方向决策"
-Write-Host "  50-projects\    — 实战项目"
-Write-Host "  90-archive\     — 归档（永不删除）"
-Write-Host "  templates\      — Obsidian 模板"
+Write-Host "✅ Vault created successfully!" -ForegroundColor Green
 Write-Host ""
-Write-Host "📋 下一步："
-Write-Host "  1. 将 CLAUDE.md、SCHEMA.md、INDEX.md 复制到 $Name\"
-Write-Host "  2. 将 templates\ 中的模板复制到 $Name\templates\"
-Write-Host "  3. 用 Obsidian 打开 $Name 作为 vault"
-Write-Host "  4. 在终端中运行：cd $Name; claude"
+Write-Host "📁 Structure:"
+Write-Host "  daily\           — Daily notes"
+Write-Host "  10-raw\          — Raw captures (inbox)"
+Write-Host "  20-wiki\         — Compiled knowledge"
+Write-Host "    ├── concepts\  — Abstract concepts & mental models"
+Write-Host "    ├── entities\  — People, books, companies"
+Write-Host "    ├── topics\    — Concrete subjects & analyses"
+Write-Host "    ├── cases\     — Real-world case studies"
+Write-Host "    └── archive\   — Deprecated wiki pages"
+Write-Host "  30-output\       — Deliverables"
+Write-Host "  40-directions\   — Strategic directions"
+Write-Host "  50-projects\     — Active projects"
+Write-Host "  90-archive\      — Archive (never delete)"
+Write-Host "  templates\       — Obsidian templates"
+Write-Host ""
+Write-Host "📋 Next steps:"
+Write-Host "  1. Edit CLAUDE.md — replace [bracketed] placeholders"
+Write-Host "  2. Edit AGENTS.md — replace [bracketed] placeholders"
+Write-Host "  3. Open '$Name' as an Obsidian vault"
+Write-Host "  4. cd $Name; your AI agent"
+Write-Host ""
+Write-Host "🔗 Docs: https://github.com/JohnUncle/brain-ops-template"
