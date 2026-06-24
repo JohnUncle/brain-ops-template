@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian workspace (auto-generated)
+.obsidian/workspace*.json
+.obsidian/workspace.json
+
+# Personal data (never commit)
+00-个人档案/当前状态.md
+00-个人档案/成长路线.md
+00-个人档案/背景档案.md
+00-个人档案/认知模型/
+00-个人档案/简历/
+LOG.md
+CLAUDE-MEM.md
+
+# Runtime data
+daily/*.md
+.gstack/
+.smart-env/
+.agents/
+.claude/
+.obsidian/plugins/
+copilot/
+node_modules/
+*.tmp
