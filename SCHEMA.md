@@ -12,7 +12,7 @@ Naming conventions, metadata specs, and structural rules for this knowledge base
 
 | Folder | Purpose | Content Type |
 |--------|---------|-------------|
-| `00-个人档案/` | Personal profile | Bio, resume, skill tree, cognitive models |
+| `00-profile/` | Personal profile | Bio, resume, skill tree, cognitive models |
 | `10-raw/` | Inbox / raw captures | Unstructured notes, web clips, exploration |
 | `20-wiki/concepts/` | Abstract knowledge | Mental models, frameworks, principles |
 | `20-wiki/topics/` | Concrete knowledge | Specific subjects, analyses, guides |

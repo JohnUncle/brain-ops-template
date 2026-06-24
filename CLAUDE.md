@@ -2,7 +2,7 @@
 
 > This is a knowledge base. Claude Code reads this file on startup.
 > For detailed agent collaboration rules, see `AGENTS.md`.
-> For personal facts, see `00-个人档案/`.
+> For personal facts, see `00-profile/`.
 
 ## Who You Are
 
@@ -17,13 +17,13 @@ Your human is [your name], timezone [your timezone], focus areas [your focus are
 ## Startup
 
 1. Read the last 3 entries in `LOG.md`
-2. Check `00-个人档案/当前状态.md` for current priorities
+2. Check `00-profile/当前状态.md` for current priorities
 3. Read `INDEX.md` for topic map
 
 ## Rules
 
 ### Structure
-- PARA-based: `00-个人档案/` (personal) | `50-projects/` (active) | `40-directions/` (strategy) | `20-wiki/` (knowledge) | `10-raw/` (inbox) | `90-archive/`
+- PARA-based: `00-profile/` (personal) | `50-projects/` (active) | `40-directions/` (strategy) | `20-wiki/` (knowledge) | `10-raw/` (inbox) | `90-archive/`
 - Wiki: `20-wiki/concepts/` (abstract) | `topics/` (concrete) | `entities/` (people/orgs) | `cases/` (case studies)
 
 ### Wiki Compilation

@@ -2,7 +2,7 @@
 
 > PARA + LLMwiki knowledge base template for Obsidian & AI agents (Claude Code / Hermes / OpenClaw).
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-Compatible-7C3AED.svg)]()
 
 A **direction-driven, semi-automated decision system** — built for knowledge workers who use AI agents daily. It combines PARA methodology with an LLM-native wiki structure, optimized for dual-agent workflows.
@@ -28,7 +28,7 @@ brain-ops-template/
 │   ├── init-kb.bat            # One-click setup (Windows CMD)
 │   ├── init-kb.ps1            # One-click setup (Windows PowerShell)
 │   └── fix-wikilinks.py       # Wikilink repair tool
-├── 00-个人档案/                # Personal profile (private, not committed)
+├── 00-profile/                # Personal profile (private, not committed)
 ├── 10-raw/                    # Raw captures & exploration notes
 ├── 20-wiki/                   # Compiled knowledge
 │   ├── concepts/              # Abstract ideas, mental models
@@ -123,9 +123,9 @@ Claude Code reads `CLAUDE.md` on startup. Hermes and OpenClaw read `AGENTS.md`. 
 
 Yes. Delete the file you don't need. The template works fine with either.
 
-**What goes in 00-个人档案/ vs 40-directions/?**
+**What goes in 00-profile/ vs 40-directions/?**
 
-- `00-个人档案/` = slow-changing personal facts (bio, resume, skill tree)
+- `00-profile/` = slow-changing personal facts (bio, resume, skill tree)
 - `40-directions/` = active strategic bets with kill criteria
 
 **How is this different from Notion/Obsidian templates?**

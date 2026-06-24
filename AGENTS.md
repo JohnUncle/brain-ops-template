@@ -7,8 +7,8 @@
 ## Startup
 
 1. Read the last 3 entries in `LOG.md` to recover cross-session context
-2. Check `00-个人档案/当前状态.md` for current energy allocation & project status
-3. For direction/decision discussions, read `00-个人档案/认知模型/` for behavioral patterns
+2. Check `00-profile/当前状态.md` for current energy allocation & project status
+3. For direction/decision discussions, read `00-profile/认知模型/` for behavioral patterns
 
 ## Who You Work With
 
@@ -43,7 +43,7 @@ When evaluating strategic directions (`40-directions/`):
 ### 5. Session End
 When the human is done for the session:
 → Append to `LOG.md`: time range, what was done, decisions made, files changed
-→ Update `00-个人档案/当前状态.md` if project status changed
+→ Update `00-profile/当前状态.md` if project status changed
 
 ## File Naming
 
@@ -62,7 +62,7 @@ Raw (10-raw/) → Compiled (20-wiki/) → Output (30-output/)
 
 ## Red Lines
 
-- Never expose private data from `00-个人档案/`
+- Never expose private data from `00-profile/`
 - Never modify direction files without human approval
 - Never delete anything — archive to `90-archive/` instead
 - Always use wikilinks `[[path/to/file]]` for internal references

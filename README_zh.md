@@ -2,7 +2,7 @@
 
 > 面向 Obsidian + AI 助手（Claude Code / Hermes / OpenClaw）的 PARA + LLMwiki 知识库模板。
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-Compatible-7C3AED.svg)]()
 
 一套「方向驱动 + 半自动决策」的知识库系统，专为日常使用 AI 助手的知识工作者设计。融合 PARA 方法论与 LLM 原生 wiki 结构，针对双 Agent 工作流优化。
@@ -31,7 +31,7 @@ brain-ops-template/
 │   ├── init-kb.bat            # 一键初始化（Windows CMD）
 │   ├── init-kb.ps1            # 一键初始化（Windows PowerShell）
 │   └── fix-wikilinks.py       # Wikilink 修复工具
-├── 00-个人档案/                # 个人档案（私有，不提交）
+├── 00-profile/                # 个人档案（私有，不提交）
 ├── 10-raw/                    # 原始捕获与探索笔记
 ├── 20-wiki/                   # 编译后的知识
 │   ├── concepts/              # 抽象概念与思维模型
@@ -126,9 +126,9 @@ Claude Code 启动时读 `CLAUDE.md`，Hermes 和 OpenClaw 读 `AGENTS.md`。内
 
 可以。删掉不需要的文件即可。
 
-**00-个人档案 和 40-directions 有什么区别？**
+**00-profile 和 40-directions 有什么区别？**
 
-- `00-个人档案/` = 变化慢的个人事实（简历、技能树）
+- `00-profile/` = 变化慢的个人事实（简历、技能树）
 - `40-directions/` = 有止损条件的活跃战略 bets
 
 **和 Notion/Obsidian 模板有什么不同？**
