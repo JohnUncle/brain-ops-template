@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Obsidian](https://img.shields.io/badge/Obsidian-Compatible-7C3AED.svg)]()
 
+[中文文档](README_zh.md)
+
 A **direction-driven, semi-automated decision system** — built for knowledge workers who use AI agents daily. It combines PARA methodology with an LLM-native wiki structure, optimized for dual-agent workflows.
 
 ## What's Inside
